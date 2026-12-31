@@ -39,7 +39,7 @@ app.use("/api/", messageRoute);
 
 app.use((req, res) => {
   res.status(404).json({
-    success: false haib bhai ,
+    success: " not sucess hai  bhai" ,
     message: `Route ${req.originalUrl} not found hai bhai`,
   })
 })
