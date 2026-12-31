@@ -1,7 +1,7 @@
 import React from 'react'
 import { createBrowserRouter,RouterProvider} from 'react-router'
 import ProtectedRoute from './components/ProtectedRoute'
-import Login from './pages/login'
+import Login from './pages/Login'
 import Register from './pages/Register'
 import ChatPage from './pages/ChatPage'
 import LandingPage from './pages/LandingPage'
