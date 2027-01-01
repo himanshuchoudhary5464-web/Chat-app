@@ -26,7 +26,7 @@ console.error("SocketAuth: no token in cookies")
             return next(new Error("unauthorized user:no cookie sent"))
         }
 
-        const decoded=jwt.verify(token,process.env.JWT_SECRET)
+        const decoded=jwt.verify(token,"cecdfa16703148ecad11e731b59fc18a933573714e5bb50e2894d283e87828f206042445")
      
 
         
