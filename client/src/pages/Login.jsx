@@ -18,12 +18,14 @@ const Login = () => {
     e.preventDefault();
     setError("");
     try {
+      setSubmitting(true)
       await login(email, password);
-   
+      
       navigate("/chats")
-  
+      
     } catch (err) {
       setError(err.response?.data?.message || "Login failed");
+      setSubmitting(false)
     }
   };
 
@@ -78,7 +80,10 @@ const Login = () => {
             disabled={submitting}
             className="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-60 text-slate-950 font-semibold text-sm transition cursor-pointer"
           >
-            {submitting ? 'Signing in...' : 'Login'}
+            {submitting ? <>
+      <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+      <span>Logging in...</span>
+    </> : 'Login'}
           </button>
         </form>
 

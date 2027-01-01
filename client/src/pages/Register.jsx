@@ -1,6 +1,6 @@
 import React from 'react'
 import { useAuth } from '../context/auth.Context';
-import { MessageSquare } from 'lucide-react'
+import { FileAxis3D, MessageSquare } from 'lucide-react'
 import { Navigate ,useNavigate,Link } from 'react-router';
 import { useState,useEffect } from 'react';
 
@@ -21,6 +21,7 @@ const { register } = useAuth();
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+    setPassword(true)
     try {
     const response = await register(username,email, password);
 
@@ -29,8 +30,12 @@ const { register } = useAuth();
       
       navigate("/chats")
     } catch (err) {
-   
+      
       setError(err.response?.data?.message || "Register failed | USERNAME OR EMAIL ALREADY EXISTS");
+    }
+    finally{
+      
+      setSubmitting(false)
     }
   };
 
@@ -106,7 +111,10 @@ const { register } = useAuth();
             disabled={submitting}
             className="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 disabled:opacity-60 text-slate-950 font-semibold text-sm transition cursor-pointer"
           >
-            {submitting ? 'Creating account...' : 'Create Account'}
+            {submitting ? <>
+      <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
+      <span>Creating account...</span>
+    </>: 'Create Account'}
           </button>
         </form>
 
