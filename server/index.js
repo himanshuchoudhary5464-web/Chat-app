@@ -21,7 +21,7 @@ app.use(cors({ origin: process.env.CLIENT_URL,credentials:true,}
 app.use(express.json())
 
 app.use(cookieParser())
-
+logco
 app.set('trust proxy', 1)
 const PORT = process.env.PORT || 5000
 
@@ -56,16 +56,16 @@ const io =new Server(server,{
         credentials: true,
     }
 })
-console.log("io tak to aa gai req")
+
 let online_user=0;
 const onlineusers=new Map()
 io.use(SocketAuth)
 
 io.on("connection",(socket)=>{
-    // console.log(socket)
+   
     const userid=socket.userId
 
-    console.log(`valid user connected userid:${userid} and socketID:${socket.id}`)
+   
     socket.join(userid)
 
     if(!onlineusers.has(userid))
@@ -74,7 +74,7 @@ io.on("connection",(socket)=>{
     }
     onlineusers.get(userid).add(socket.id)
     const userarray=Array.from(onlineusers.keys())
-    console.log("online user array:",userarray)
+   
     io.emit("online_users",userarray)
     // one to one private chat
 
@@ -91,7 +91,7 @@ io.on("connection",(socket)=>{
                 text:text
                 
             })
-            console.log("msg bej raaahu:",newmessage)
+           
             io.to(receiverId).to(userid).emit("receiver_message",{newmessage})
         }
         catch(err)
@@ -113,32 +113,18 @@ io.on("connection",(socket)=>{
 })
 
     online_user++
-    console.log("online user:",online_user)
-   
+
     io.emit("online_count",{online_user})
-    console.log("user connected:",socket.id)
+.
    
     socket.emit("welcome_bro",{
         text:"suwagat hai tumhara hamare app me",
          senderId:socket.id,
     })
    
-    // socket.on("send_message",(data)=>{
-    //     console.log(`message from ${socket.id}`,data.text)
-        
-
-    //     io.emit("message_received",{
-    //         id:Date.now()+Math.random(),
-    //         senderId:socket.id,
-    //         text:data.text,
-    //         time:new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}),
-    //         Greeting:"namaste ji"
-    //     })
-        
-
-    // })
+  
     socket.on("typing",({receiverId})=>{
-        console.log("typing chala from server:",receiverId)
+      
         io.to(receiverId).emit("user_typing",({senderid:userid}))
        
     })
@@ -148,28 +134,25 @@ io.on("connection",(socket)=>{
     })
     
     socket.on("disconnect",()=>{
-        console.log("onlineuser:",onlineusers)
+      
         const socketUser=onlineusers.get(userid)
-        console.log("socketUser:",socketUser)
-        console.log("socket.id:",socket.id)
-        
+     
         if(socketUser)
         {
             socketUser.delete(socket.id);
-            console.log("socketUser after delete:",socketUser)
+           
             
             if(socketUser.size===0)
                 {
                     onlineusers.delete(userid)
                 }
             }
-            console.log("socketUser after delete size:",socketUser)
-        console.log("user disconnectd ho gya hai:",socket.id)
+     
         online_user--
       io.emit("online_users", Array.from(onlineusers.keys()));
     })
 })
-console.log(online_user)
+
 
 
 server.listen(PORT,()=>{

@@ -92,7 +92,7 @@ const ChatWindow = ({selectedUser,onBack}) => {
             socket.off("receiver_message",handleReeive)
             socket.off("user_typing",handleTyping)
             
-            socket.off("user_stop_typing",handleStopTyping)
+            socket.off("stop_typing",handleStopTyping)
             clearTimeout(typingtimeoutref.current)
           }
         }, [selectedUser._id,socket])

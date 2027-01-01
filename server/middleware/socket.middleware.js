@@ -11,7 +11,7 @@ const SocketAuth=(socket,next)=>{
         // const cookieHeader=socket.handshake.cookieHeader
         if(!cookieHeader)
         {
-           
+          console.error("SocketAuth: no cookies sent")
             return next(new Error("unauthroized user:no  cookies sent"))
         }
 
@@ -22,11 +22,11 @@ const SocketAuth=(socket,next)=>{
 
         if(!token)
         {
-
+console.error("SocketAuth: no token in cookies")
             return next(new Error("unauthorized user:no cookie sent"))
         }
 
-        const decoded=jwt.verify(token,"cecdfa16703148ecad11e731b59fc18a933573714e5bb50e2894d283e87828f206042445")
+        const decoded=jwt.verify(token,process.env.JWT_SECRET)
      
 
         
@@ -36,7 +36,7 @@ const SocketAuth=(socket,next)=>{
     }
     catch(err)
     {
-     
+     console.error("SocketAuth error:", err.message)
         next(new Error("unauthroized: invalid or token not available" ))
         
 

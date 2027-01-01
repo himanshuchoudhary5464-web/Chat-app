@@ -153,7 +153,11 @@ async function authMe(req,res) {
 
 async function logOut(req,res){
     const token=req.cookies.tokes
-    res.clearCookie("token")
+   res.clearCookie("token", {
+    httpOnly: true,
+    secure: isProduction,
+    sameSite: isProduction ? "none" : "lax",
+  });
     res.status(200).send({
         msg:"logout sucessfully"
     }) 

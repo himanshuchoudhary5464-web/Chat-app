@@ -16,7 +16,7 @@ const SocketProvider=({children})=>{
     
         if(!user)
             {
-                if(socket.connect()) socket.disconnect()
+                if(socket.connected) socket.disconnect()
                 setonlineuser([])
                 return 
             }
