@@ -215,7 +215,7 @@ const ChatWindow = ({selectedUser,onBack}) => {
       </div>
         <form
         onSubmit={handleSend}
-        className="p-3 sm:p-4 shrink-0 border-t border-slate-800/80 bg-slate-900/60 " 
+        className="p-3 sm:p-4 shrink-0 border-t border-slate-800/80 bg-slate-900/60 mb-10 " 
       >
         <div className="flex items-center gap-2.5 max-w-4xl mx-auto ">
           <input
