@@ -70,7 +70,7 @@ export const uploadAvatar = async (req, res, next) => {
       return res.status(400).json({ message: 'Please select an image' })
     }
    
-    const userId = req.user.userId || req.user._id
+      const userId = req.user.userId || req.user._id
     
 
     // RAM buffer -> ImageKit cloud

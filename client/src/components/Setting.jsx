@@ -99,7 +99,7 @@ const fileInputRef = useRef(null)
 const handleRemoveAvatar = async () => {
   try {
     setUploading(true)
-    const res = await api.delete('/users/avatar')
+    const res = await api.delete('/avatar')
     setuser(res.data.user)
   } catch (err) {
    
