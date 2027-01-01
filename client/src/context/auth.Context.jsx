@@ -19,7 +19,7 @@ const AuthProvider=({children})=>{
         const checkAuth= async()=>{
             try{
                 const res=await api.get("/auth/me")
-               
+                console.log(res.data)
                 setuser(res.data.user|| res.data)
             }
             catch(err)
