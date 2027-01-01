@@ -48,7 +48,8 @@ async function createUser(req,res) {
             msg:"user created sucessfully",
              user:{
             username:newUser.username,
-            email:newUser.email
+            email:newUser.email,
+            id: newUser._id,
         }
         })
         
@@ -112,7 +113,8 @@ async function loginuser(req,res) {
         user:{
             username:user.username,
             email:user.email,
-            avatar: user.avatar || ''
+            avatar: user.avatar || '',
+            id: user._id,
         }
     })
 }
