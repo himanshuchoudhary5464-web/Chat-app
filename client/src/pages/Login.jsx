@@ -6,7 +6,7 @@ import { Navigate ,Link ,useNavigate } from 'react-router';
 import { MessageSquare } from 'lucide-react'
 
 const Login = () => {
- const { login } = useAuth();
+ const { login,user } = useAuth();
   const navigate = useNavigate();
 
   const [email, setEmail] = useState("");
@@ -25,9 +25,17 @@ const Login = () => {
       
     } catch (err) {
       setError(err.response?.data?.message || "Login failed");
+    }
+    finally{
       setSubmitting(false)
+      
     }
   };
+
+  if(user)
+  {
+    navigate('/chats')
+  }
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center px-4">
