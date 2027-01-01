@@ -38,6 +38,10 @@ const { register } = useAuth();
       setSubmitting(false)
     }
   };
+   if(user)
+    {
+      return <Navigate to="/chats" replace ></Navigate>
+    }
 
   return (
    <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center px-4">

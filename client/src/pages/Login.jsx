@@ -34,7 +34,7 @@ const Login = () => {
 
   if(user)
   {
-    navigate('/chats')
+    return <Navigate to="/chats" replace ></Navigate>
   }
 
   return (
