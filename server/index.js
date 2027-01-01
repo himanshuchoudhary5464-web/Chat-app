@@ -117,10 +117,7 @@ io.on("connection",(socket)=>{
     io.emit("online_count",{online_user})
 .
    
-    socket.emit("welcome_bro",{
-        text:"suwagat hai tumhara hamare app me",
-         senderId:socket.id,
-    })
+
    
   
     socket.on("typing",({receiverId})=>{
