@@ -23,7 +23,7 @@ app.use(express.json())
 app.use(cookieParser())
 
 app.set('trust proxy', 1)
-const PORT = process.env.PORT || 3000
+const PORT = process.env.PORT || 5000
 
 
 
@@ -173,5 +173,5 @@ console.log(online_user)
 
 
 server.listen(PORT,()=>{
-    console.log("server listsening on port:"PORT)
+    console.log("server listsening on port:",PORT)
 })
