@@ -117,7 +117,7 @@ async function loginuser(req,res) {
     })
 }
 
-async function authMe(req,res) {
+async function authMe(req,res,next) {
    
   
   
@@ -153,6 +153,7 @@ async function authMe(req,res) {
 
 async function logOut(req,res){
     const token=req.cookies.tokes
+    const isProduction = process.env.NODE_ENV === "production";
    res.clearCookie("token", {
     httpOnly: true,
     secure: isProduction,

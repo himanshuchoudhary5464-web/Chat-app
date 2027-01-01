@@ -1,6 +1,6 @@
 import messageModel from "../models/message.model.js"
 
-async function getmessage(req,res) {
+async function getmessage(req,res,next) {
     
 
     try{

@@ -115,8 +115,6 @@ io.on("connection",(socket)=>{
     online_user++
 
     io.emit("online_count",{online_user})
-.
-   
 
    
   

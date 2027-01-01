@@ -2,12 +2,12 @@ import userModel from "../models/user.model.js";
 import imagekit from "../config/image.js";
 import { toFile } from "@imagekit/nodejs";
 
-async function getuser(req,res) {
+async function getuser(req,res,next) {
 
 
     const userid=req.user.userId
     try{
-        const allUsers=await userModel.find({_id:{$ne:userid}}).select('-passowrd')
+        const allUsers=await userModel.find({_id:{$ne:userid}}).select('-password')
        
           res.status(200).send({
             msg:"user found",
@@ -23,7 +23,7 @@ async function getuser(req,res) {
     
 }
 // controllers/user.controller.js
-export const updateProfile = async (req, res) => {
+export const updateProfile = async (req, res,next) => {
   try {
   
     const userId = req.user.userId || req.user._id
@@ -104,9 +104,9 @@ export const uploadAvatar = async (req, res, next) => {
 // 2. Remove Avatar (simple DB reset)
 export const removeAvatar = async (req, res, next) => {
   try {
-    const userId = req.user.Id || req.user._id
+    const userId = req.user.userId || req.user._id
 
-    const updatedUser = await User.findByIdAndUpdate(
+    const updatedUser = await userModel.findByIdAndUpdate(
       userId,
       { avatar: '' },
       { new: true }
